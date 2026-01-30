@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>1000 Days Event Table</title>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: #f4f7fa;
+            font-family: 'Roboto', Arial, sans-serif;
+            margin: 0;
+            padding: 24px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 6px 36px rgba(0,0,0,0.08), 0 1.5px 3px rgba(0,0,0,0.06);
+            padding: 32px 16px 24px 16px;
+        }
+        h1 {
+            text-align: center;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: #2c3e50;
+            margin-bottom: 12px;
+        }
+        .caption {
+            text-align: center;
+            color: #7b8ca7;
+            margin-bottom: 28px;
+            font-size: 18px;
+        }
+        table {
+            border-collapse: separate;
+            border-spacing: 0;
+            width: 100%;
+            font-size: 14px;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 8px rgba(44,62,80,0.06);
+        }
+        th, td {
+            padding: 8px 10px;
+            text-align: left;
+        }
+        th {
+            background: linear-gradient(90deg, #5a7be5 60%, #6fe0c4 100%);
+            color: #fff;
+            font-weight: 500;
+            border-bottom: 2px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+        tbody tr:nth-child(even) td {
+            background: #f6faff;
+        }
+        tbody tr:nth-child(odd) td {
+            background: #fff;
+        }
+        td {
+            border-bottom: 1px solid #e8ecf2;
+        }
+        input, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 14px;
+            border: 1px solid #cfd8dc;
+            border-radius: 5px;
+            padding: 4px 8px;
+            background: #f9fbfc;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            resize: vertical;
+            min-height: 28px;
+            color: #2c3e50;
+        }
+        input:focus, textarea:focus {
+            border-color: #5a7be5;
+            background: #fff;
+            outline: none;
+            box-shadow: 0 2px 8px rgba(90,123,229,0.08);
+        }
+        ::placeholder {
+            color: #a1afc9;
+            opacity: 1;
+        }
+        .saved {
+            color: #19af6f;
+            font-size: 14px;
+            margin-left: 8px;
+            text-align: right;
+            float: right;
+        }
+        .table-container {
+            max-height: 700px;
+            overflow-y: auto;
+            border-radius: 8px;
+            border: 1.5px solid #dbeafe;
+            margin-bottom: 12px;
+        }
+        .milestone {
+            font-weight: bold;
+            background-color: #ffd70021 !important;
+        }
+        .milestone textarea {
+            font-weight: bold;
+            background: #fff8e1 !important;
+        }
+        .custom-bold {
+            font-weight: bold !important;
+            background-color: #ffe0e0 !important;
+        }
+        .custom-bold textarea {
+            font-weight: bold !important;
+            background: #fff4f4 !important;
+        }
+        .bold-toggle {
+            margin: 0 0 0 4px;
+            cursor: pointer;
+            accent-color: #e57373;
+            width: 16px;
+            height: 16px;
+        }
+        .bold-label {
+            font-size: 13px;
+            color: #b13e3e;
+            margin-right: 2px;
+            margin-left: 3px;
+            vertical-align: middle;
+            cursor: pointer;
+            user-select: none;
+        }
+        .add-col-form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            margin-left: 4px;
+        }
+        .add-col-form input[type="text"] {
+            width: 180px;
+            padding: 5px 9px;
+            border-radius: 4px;
+            border: 1px solid #b3b9c7;
+            font-size: 15px;
+        }
+        .add-col-form button {
+            background: linear-gradient(90deg, #5a7be5 60%, #6fe0c4 100%);
+            color: #fff;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .add-col-form button:hover {
+            background: #5a7be5;
+        }
+        .remove-col-btn {
+            background: #d32f2f;
+            color: #fff;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-left: 6px;
+            padding: 1px 7px;
+        }
+        .remove-col-btn:hover {
+            background: #b71c1c;
+        }
+        @media (max-width: 800px) {
+            .container { padding: 8px; }
+            th, td { font-size: 12px; padding: 7px 5px; }
+            h1 { font-size: 1.2em; }
+            .add-col-form input[type="text"] { width: 100px; font-size:13px;}
+            .add-col-form button { font-size:13px; padding:4px 10px;}
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>1000 Days Event Table</h1>
+        <div class="caption">
+            Track your events and remarks for each day, progress is saved automatically.<br>
+            <b>Every 150th day (≈5 months) is highlighted and bolded.<br>
+            You can also bold any row you want using the checkbox.<br>
+            You can add extra columns using the input below.</b>
+        </div>
+        <form class="add-col-form" id="addColForm" autocomplete="off">
+            <input type="text" id="newColName" placeholder="Extra column name" required />
+            <button type="submit">Add Column</button>
+        </form>
+        <div class="saved" id="saveStatus"></div>
+        <div class="table-container">
+            <table id="eventTable">
+                <thead>
+                    <tr id="tableHeaderRow">
+                        <th>Day #</th>
+                        <th>Date</th>
+                        <th>Event</th>
+                        <th>Remark</th>
+                        <th style="min-width:70px;">Bold?</th>
+                        <!-- extra columns will be added here -->
+                    </tr>
+                </thead>
+                <tbody id="eventTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        const ROWS = 1000;
+        const STORAGE_KEY = 'eventTableData_v2'; // Changed to v2 for upgrade
+        const startDate = new Date();
+        const DEFAULT_COLUMNS = [
+            { key: "day", label: "Day #", fixed: true },
+            { key: "date", label: "Date", fixed: true },
+            { key: "event", label: "Event", fixed: true },
+            { key: "remark", label: "Remark", fixed: true },
+            { key: "bold", label: "Bold?", fixed: true }
+        ];
+        // extraColumns: {key: "extra1", label: "My Extra"}
+
+        // ---- Data Loading/Saving ----
+        function formatDate(date) {
+            return date.toISOString().split('T')[0];
+        }
+
+        function getSavedData() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    const obj = JSON.parse(saved);
+                    // Add customBold if missing (for upgrade compatibility)
+                    for (let i = 0; i < ROWS; i++) {
+                        if (typeof obj.rows[i].customBold === "undefined")
+                            obj.rows[i].customBold = false;
+                        if (!obj.rows[i].extras || typeof obj.rows[i].extras !== "object")
+                            obj.rows[i].extras = {};
+                    }
+                    // fix missing extraColumns
+                    if (!Array.isArray(obj.extraColumns)) obj.extraColumns = [];
+                    return obj;
+                } catch (e) {}
+            }
+            // New table default
+            const rows = [];
+            for (let i = 0; i < ROWS; i++) {
+                let date = new Date(startDate);
+                date.setDate(startDate.getDate() + i);
+                rows.push({
+                    day: i + 1,
+                    date: formatDate(date),
+                    event: "",
+                    remark: "",
+                    customBold: false,
+                    extras: {}
+                });
+            }
+            return {rows, extraColumns: []};
+        }
+
+        function saveTableData(obj) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+            showSavedStatus();
+        }
+
+        function showSavedStatus() {
+            const status = document.getElementById('saveStatus');
+            status.textContent = "Progress saved!";
+            clearTimeout(showSavedStatus.timeout);
+            showSavedStatus.timeout = setTimeout(() => {
+                status.textContent = "";
+            }, 1600);
+        }
+
+        function isMilestoneDay(day) {
+            return day % 150 === 0;
+        }
+
+        // ---- Table Rendering ----
+        function renderTable(dataObj) {
+            const {rows, extraColumns} = dataObj;
+            // Build table header
+            const headerRow = document.getElementById('tableHeaderRow');
+            headerRow.innerHTML = '';
+            // Default columns
+            for (const col of DEFAULT_COLUMNS) {
+                let th = document.createElement('th');
+                th.textContent = col.label;
+                if (col.key === "bold") th.style.minWidth = "70px";
+                headerRow.appendChild(th);
+            }
+            // Extra columns with remove button
+            for (let ec = 0; ec < extraColumns.length; ec++) {
+                let th = document.createElement('th');
+                th.textContent = extraColumns[ec].label;
+                let btn = document.createElement('button');
+                btn.type = "button";
+                btn.className = "remove-col-btn";
+                btn.textContent = "✕";
+                btn.title = "Remove this column";
+                btn.dataset.idx = ec;
+                btn.onclick = function(e) {
+                    if (confirm(`Remove column "${extraColumns[ec].label}"?`)) {
+                        removeExtraColumn(ec, dataObj);
+                    }
+                    e.stopPropagation();
+                };
+                th.appendChild(btn);
+                headerRow.appendChild(th);
+            }
+
+            // Build table body
+            const tbody = document.getElementById('eventTableBody');
+            tbody.innerHTML = '';
+            for (let i = 0; i < rows.length; i++) {
+                const row = rows[i];
+                const milestone = isMilestoneDay(row.day);
+                const tr = document.createElement('tr');
+                if (milestone) tr.classList.add('milestone');
+                if (row.customBold) tr.classList.add('custom-bold');
+
+                // Day number
+                let td = document.createElement('td');
+                td.innerHTML = (milestone || row.customBold) ? `<b>${row.day}</b>` : row.day;
+                tr.appendChild(td);
+
+                // Date
+                td = document.createElement('td');
+                td.innerHTML = (milestone || row.customBold) ? `<b>${row.date}</b>` : row.date;
+                tr.appendChild(td);
+
+                // Event
+                td = document.createElement('td');
+                let input = document.createElement('textarea');
+                input.value = row.event;
+                input.rows = 1;
+                input.placeholder = "Event for the day";
+                input.dataset.idx = i;
+                input.dataset.type = "event";
+                if (milestone || row.customBold) input.style.fontWeight = "bold";
+                td.appendChild(input);
+                tr.appendChild(td);
+
+                // Remark
+                td = document.createElement('td');
+                input = document.createElement('textarea');
+                input.value = row.remark;
+                input.rows = 1;
+                input.placeholder = "Remark";
+                input.dataset.idx = i;
+                input.dataset.type = "remark";
+                if (milestone || row.customBold) input.style.fontWeight = "bold";
+                td.appendChild(input);
+                tr.appendChild(td);
+
+                // Bold
+                td = document.createElement('td');
+                const label = document.createElement('label');
+                label.className = "bold-label";
+                label.title = "Bold this row";
+                const checkbox = document.createElement('input');
+                checkbox.type = "checkbox";
+                checkbox.className = "bold-toggle";
+                checkbox.checked = !!row.customBold;
+                checkbox.dataset.idx = i;
+                checkbox.title = "Bold this row";
+                label.appendChild(checkbox);
+                label.appendChild(document.createTextNode('Bold'));
+                td.appendChild(label);
+                tr.appendChild(td);
+
+                // Extra columns
+                for (let ec = 0; ec < extraColumns.length; ec++) {
+                    td = document.createElement('td');
+                    input = document.createElement('textarea');
+                    input.value = row.extras[extraColumns[ec].key] || "";
+                    input.rows = 1;
+                    input.placeholder = extraColumns[ec].label;
+                    input.dataset.idx = i;
+                    input.dataset.type = "extra";
+                    input.dataset.extraKey = extraColumns[ec].key;
+                    if (milestone || row.customBold) input.style.fontWeight = "bold";
+                    td.appendChild(input);
+                    tr.appendChild(td);
+                }
+                tbody.appendChild(tr);
+            }
+        }
+
+        function removeExtraColumn(idx, dataObj) {
+            const colKey = dataObj.extraColumns[idx].key;
+            // Remove the column definition
+            dataObj.extraColumns.splice(idx, 1);
+            // Remove from every row
+            for (let i = 0; i < dataObj.rows.length; i++) {
+                delete dataObj.rows[i].extras[colKey];
+            }
+            saveTableData(dataObj);
+            renderTable(dataObj);
+        }
+
+        // ---- Event Handlers ----
+        function setupEventHandlers(dataObj) {
+            const tbody = document.getElementById('eventTableBody');
+            tbody.addEventListener('input', function(e) {
+                if (e.target.tagName === 'TEXTAREA') {
+                    const idx = parseInt(e.target.dataset.idx, 10);
+                    const type = e.target.dataset.type;
+                    if (type === "event" || type === "remark") {
+                        dataObj.rows[idx][type] = e.target.value;
+                    } else if (type === "extra") {
+                        const extraKey = e.target.dataset.extraKey;
+                        dataObj.rows[idx].extras[extraKey] = e.target.value;
+                    }
+                    saveTableData(dataObj);
+                }
+            });
+            tbody.addEventListener('change', function(e) {
+                if (e.target.classList.contains('bold-toggle')) {
+                    const idx = parseInt(e.target.dataset.idx, 10);
+                    dataObj.rows[idx].customBold = e.target.checked;
+                    saveTableData(dataObj);
+                    renderTable(dataObj); // Re-render for immediate style update
+                }
+            });
+            // Add column form
+            document.getElementById('addColForm').addEventListener('submit', function(e){
+                e.preventDefault();
+                let colName = document.getElementById('newColName').value.trim();
+                if (!colName) return;
+                // Generate a unique key
+                let keyBase = colName.replace(/\s+/g, '_').toLowerCase().replace(/[^a-z0-9_]/g, '');
+                let key = keyBase;
+                let cnt = 1;
+                const existing = dataObj.extraColumns.map(c => c.key);
+                while (existing.includes(key)) {
+                    key = keyBase + (++cnt);
+                }
+                dataObj.extraColumns.push({key, label: colName});
+                // Add to all rows
+                for (let i = 0; i < dataObj.rows.length; i++) {
+                    if (!dataObj.rows[i].extras) dataObj.rows[i].extras = {};
+                    dataObj.rows[i].extras[key] = "";
+                }
+                document.getElementById('newColName').value = "";
+                saveTableData(dataObj);
+                renderTable(dataObj);
+            });
+        }
+
+        // ---- Main ----
+        const tableDataObj = getSavedData();
+        renderTable(tableDataObj);
+        setupEventHandlers(tableDataObj);
+    </script>
+</body>
+</html>
